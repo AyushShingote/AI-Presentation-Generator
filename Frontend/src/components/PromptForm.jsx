@@ -11,12 +11,24 @@ const TONE_OPTIONS = [
   'Casual',
 ];
 
+//Language options
+const LANGUAGE_OPTIONS = [
+  'English',
+  'Hindi',
+  'Spanish',
+  'French',
+  'German',
+  'Japanese',
+  'Chinese',
+];
+
 function PromptForm({ onSubmit, isSubmitting, submitError }) {
   const [values, setValues] = useState({
     topic: '',
     description: '',
     audience: '',
     tone: 'Professional',
+    language: 'English',
     slideCount: 10,
   });
 
@@ -164,6 +176,28 @@ function PromptForm({ onSubmit, isSubmitting, submitError }) {
             ))}
           </select>
         </div>
+       
+        <div className="form-field">
+          <label htmlFor="language" className="form-label">
+            Language <span className="optional-tag">(Optional)</span>
+          </label>
+
+          <select
+            id="language"
+            name="language"
+            className="form-control"
+            value={values.language}
+            onChange={handleChange('language')}
+            disabled={isSubmitting}
+         >
+            {LANGUAGE_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+            {option}
+            </option>
+         ))}
+          </select>
+        </div>
+        
 
         <div className="form-field">
           <label htmlFor="slideCount" className="form-label">

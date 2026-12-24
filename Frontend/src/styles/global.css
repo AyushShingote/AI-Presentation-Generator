@@ -301,7 +301,7 @@ select {
 .form-grid-row .form-control {
   width: 100%;
   min-width: 0;
-  min-height: 45px;
+  min-height: 44px;
   padding: 9px 10px;
   font-size: 0.875rem;
 }

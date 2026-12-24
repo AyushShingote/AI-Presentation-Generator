@@ -14,7 +14,12 @@ const TONE_OPTIONS = [
 //Language options
 const LANGUAGE_OPTIONS = [
   'English',
-  'Hindi'
+  'Hindi',
+  'Spanish',
+  'French',
+  'German',
+  'Japanese',
+  'Chinese',
 ];
 
 function PromptForm({ onSubmit, isSubmitting, submitError }) {

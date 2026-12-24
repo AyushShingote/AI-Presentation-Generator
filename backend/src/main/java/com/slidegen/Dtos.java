@@ -1,0 +1,15 @@
+package com.slidegen;
+import jakarta.validation.constraints.*;
+import java.util.List;
+
+public final class Dtos {
+    private Dtos() {}
+    public record GenReq(@NotBlank String topic, String description, String audience, String tone,
+                         @Min(3) @Max(30) int slideCount) {}
+    public record SlideSpec(String title, List<String> bullets, String speakerNote, String layout) {}
+    public record DeckSpec(String deckTitle, List<SlideSpec> slides) {}
+    public record SlideDto(Long id, int slideNumber, String title, List<String> bullets,
+                           String speakerNotes, String layout) {}
+    public record DeckDto(Long id, String title, String topic, String audience, String tone, List<SlideDto> slides) {}
+    public record SlideUpdate(String title, List<String> bullets, String speakerNotes) {}
+}

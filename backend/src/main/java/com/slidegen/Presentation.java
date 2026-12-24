@@ -1,0 +1,16 @@
+package com.slidegen;
+import jakarta.persistence.*;
+import java.util.*;
+
+@Entity @Table(name = "presentations")
+public class Presentation {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) Long id;
+    String title;
+    @Column(columnDefinition = "TEXT") String topic;
+    @Column(columnDefinition = "TEXT") String description;
+    String audience;
+    String tone;
+    @Column(name = "slide_count") int slideCount;
+    @OneToMany(mappedBy = "presentation", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OrderBy("slideOrder") List<Slide> slides = new ArrayList<>();
+}

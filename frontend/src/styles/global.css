@@ -175,7 +175,8 @@ select {
 }
 
 .page-container {
-  max-width: 720px;
+  max-width: 900px;
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -214,7 +215,7 @@ select {
 
 /* Form Elements */
 .prompt-form {
-  padding: 28px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -222,8 +223,10 @@ select {
 
 .form-grid-row {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 0.8fr;
-  gap: 16px;
+  grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+  gap: 15px;
+  width: 100%;
+  align-items: start;
 }
 
 .form-field {
@@ -293,8 +296,22 @@ select {
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
+/* Adjusting the input and dropdown sizes of language and tone fields to match the size of other input fields */
+.form-grid-row .form-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 0.875rem;
+}
+
+#topic {
+  min-height: 46px;
+}
+
 .form-textarea-lg {
-  min-height: 132px;
+  min-height: 120px;
+  width: 100%;
   resize: vertical;
 }
 
@@ -727,7 +744,7 @@ select {
   }
 
   .form-grid-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .editor-topbar {
@@ -750,5 +767,16 @@ select {
 
   .export-card {
     padding: 32px 20px;
+  }
+}
+
+
+@media (max-width: 520px) {
+  .form-grid-row {
+    grid-template-columns: 1fr;
+  }
+
+  .prompt-form {
+    padding: 18px;
   }
 }

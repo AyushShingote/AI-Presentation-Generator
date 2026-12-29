@@ -116,6 +116,7 @@ function normalizeDeck(rawDeck) {
     topic: rawDeck?.topic ?? rawDeck?.title ?? '',
     audience: rawDeck?.audience ?? '',
     tone: rawDeck?.tone ?? '',
+    language: rawDeck?.language ?? 'English',
     slides: rawSlides.map(normalizeSlide),
   };
 }
@@ -130,6 +131,7 @@ export async function generateDeck(formValues) {
     description: formValues.description?.trim() || '',
     audience: formValues.audience?.trim() || '',
     tone: formValues.tone || 'Professional',
+    language: formValues.language || 'English',
     slideCount: Number(formValues.slideCount),
   };
 

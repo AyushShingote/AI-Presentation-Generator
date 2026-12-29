@@ -10,6 +10,7 @@ public class Presentation {
     @Column(columnDefinition = "TEXT") String description;
     String audience;
     String tone;
+    String language = "English";
     @Column(name = "slide_count") int slideCount;
     @OneToMany(mappedBy = "presentation", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @OrderBy("slideOrder") List<Slide> slides = new ArrayList<>();

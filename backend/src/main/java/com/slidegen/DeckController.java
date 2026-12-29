@@ -36,6 +36,9 @@ public class DeckController {
         p.title = spec.deckTitle() == null ? req.topic() : spec.deckTitle();
         p.topic = req.topic(); p.description = req.description();
         p.audience = req.audience(); p.tone = req.tone(); p.slideCount = req.slideCount();
+        p.language = req.language() == null || req.language().isBlank()
+            ? "English"
+            : req.language().equalsIgnoreCase("hindi") ? "Hindi" : "English";
         for (SlideSpec s : spec.slides()) {
             Slide slide = new Slide();
             slide.presentation = p;
@@ -84,6 +87,7 @@ public class DeckController {
         return new SlideDto(s.id, s.slideOrder, s.title, s.bullets, s.speakerNote, s.layout);
     }
     private DeckDto toDto(Presentation p) {
-        return new DeckDto(p.id, p.title, p.topic, p.audience, p.tone, p.slides.stream().map(this::toDto).toList());
+        return new DeckDto(p.id, p.title, p.topic, p.audience, p.tone,
+            p.language == null ? "English" : p.language, p.slides.stream().map(this::toDto).toList());
     }
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { AlertCircle, Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2, Palette } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const TONE_OPTIONS = [
   'Professional',
@@ -17,7 +18,7 @@ const LANGUAGE_OPTIONS = [
   'Hindi',
 ];
 
-function PromptForm({ onSubmit, isSubmitting, submitError }) {
+function PromptForm({ onSubmit, isSubmitting, submitError, selectedTemplate }) {
   const [values, setValues] = useState({
     topic: '',
     description: '',
@@ -84,6 +85,26 @@ function PromptForm({ onSubmit, isSubmitting, submitError }) {
 
   return (
     <form className="surface-card prompt-form" onSubmit={handleSubmit} noValidate>
+      <div className="prompt-template-choice">
+        <div className="prompt-template-icon">
+          {selectedTemplate ? (
+            <span style={{ backgroundColor: selectedTemplate.colors[0] }}>
+              <i style={{ backgroundColor: selectedTemplate.colors[3] }} />
+            </span>
+          ) : (
+            <Palette size={18} aria-hidden="true" />
+          )}
+        </div>
+        <div className="prompt-template-copy">
+          <span>{selectedTemplate ? 'SELECTED DESIGN' : 'DESIGN YOUR WAY'}</span>
+          <strong>{selectedTemplate?.name || 'Choose a presentation template'}</strong>
+          {selectedTemplate && <small>{selectedTemplate.category}</small>}
+        </div>
+        <Link className="prompt-template-link" to="/templates">
+          {selectedTemplate ? 'Change' : 'Browse templates'}
+        </Link>
+      </div>
+
       {submitError && (
         <div className="alert alert-error" role="alert">
           <AlertCircle size={18} className="alert-icon" aria-hidden="true" />

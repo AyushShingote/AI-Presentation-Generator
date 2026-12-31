@@ -1,12 +1,14 @@
-import { Layers } from 'lucide-react';
+import { ArrowUpRight, Layers } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 
 function AppHeader() {
   const location = useLocation();
   const { id } = useParams();
 
-  const isCreate = location.pathname === '/';
-  const isEditor = location.pathname.includes('/edit');
+  const isHome = location.pathname === '/';
+  const isTemplates = location.pathname === '/templates';
+  const isCreate = location.pathname === '/create';
+  const isEditor = location.pathname === '/editor' || location.pathname.includes('/edit');
   const isExport = location.pathname.includes('/export');
 
   return (
@@ -16,59 +18,44 @@ function AppHeader() {
           <span className="brand-icon" aria-hidden="true">
             <Layers size={16} strokeWidth={2.2} />
           </span>
-          <span>SlideGen</span>
+          <span>Slidegen<span className="brand-period">.</span></span>
         </Link>
 
-        <nav className="step-nav" aria-label="Presentation workflow">
+        <nav className="primary-nav" aria-label="Main navigation">
           <Link
             to="/"
-            className={`step-item step-item-link ${isCreate ? 'is-active' : ''}`}
-            aria-current={isCreate ? 'step' : undefined}
+            className={`primary-nav-link${isHome ? ' is-active' : ''}`}
+            aria-current={isHome ? 'page' : undefined}
           >
-            <span className="step-number">1</span>
-            <span className="step-label">Prompt</span>
+            Home
           </Link>
-
-          <span className="step-separator" aria-hidden="true">
-            /
-          </span>
-
-          {id ? (
+          <Link
+            to="/templates"
+            className={`primary-nav-link${isTemplates ? ' is-active' : ''}`}
+            aria-current={isTemplates ? 'page' : undefined}
+          >
+            Templates
+          </Link>
+          <Link
+            to="/create"
+            className={`primary-nav-link${isCreate ? ' is-active' : ''}`}
+            aria-current={isCreate ? 'page' : undefined}
+          >
+            Create
+          </Link>
+          {id && (
             <Link
-              to={`/decks/${id}/edit`}
-              className={`step-item step-item-link ${isEditor ? 'is-active' : ''}`}
-              aria-current={isEditor ? 'step' : undefined}
+              to={isExport ? `/decks/${id}/edit` : `/decks/${id}/export`}
+              className={`primary-nav-link${isEditor || isExport ? ' workflow-nav-link' : ''}`}
+              aria-current={isExport ? 'page' : undefined}
             >
-              <span className="step-number">2</span>
-              <span className="step-label">Editor</span>
+              {isExport ? 'Editor' : 'Export'}
             </Link>
-          ) : (
-            <span className="step-item" aria-disabled="true">
-              <span className="step-number">2</span>
-              <span className="step-label">Editor</span>
-            </span>
-          )}
-
-          <span className="step-separator" aria-hidden="true">
-            /
-          </span>
-
-          {id ? (
-            <Link
-              to={`/decks/${id}/export`}
-              className={`step-item step-item-link ${isExport ? 'is-active' : ''}`}
-              aria-current={isExport ? 'step' : undefined}
-            >
-              <span className="step-number">3</span>
-              <span className="step-label">Export</span>
-            </Link>
-          ) : (
-            <span className="step-item" aria-disabled="true">
-              <span className="step-number">3</span>
-              <span className="step-label">Export</span>
-            </span>
           )}
         </nav>
+        <Link to="/create" className="header-cta">
+          New presentation <ArrowUpRight size={15} aria-hidden="true" />
+        </Link>
       </div>
     </header>
   );

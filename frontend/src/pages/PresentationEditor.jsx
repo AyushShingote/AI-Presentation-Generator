@@ -123,7 +123,7 @@ function PresentationEditor() {
         </div>
 
         <div className="editor-actions">
-          <Link to="/" className="btn btn-secondary">
+          <Link to="/create" className="btn btn-secondary">
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to Prompt</span>
           </Link>
@@ -144,7 +144,7 @@ function PresentationEditor() {
           <p className="state-text">
             This presentation currently has no slides to edit.
           </p>
-          <Link to="/" className="btn btn-primary">
+          <Link to="/create" className="btn btn-primary">
             Create Another Presentation
           </Link>
         </div>
@@ -163,7 +163,7 @@ function PresentationEditor() {
           </div>
 
           <div className="editor-bottom-bar">
-            <Link to="/" className="btn btn-ghost">
+            <Link to="/create" className="btn btn-ghost">
               <ArrowLeft size={15} aria-hidden="true" />
               <span>Back to Prompt</span>
             </Link>

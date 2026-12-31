@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PromptForm from '../components/PromptForm';
 import { generateDeck } from '../services/deckService';
+import { getSelectedTemplate } from '../features/templates/templates';
 
 function CreatePresentation() {
   const navigate = useNavigate();
   const [isGenerating, setIsGenerating] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [selectedTemplate] = useState(getSelectedTemplate);
 
   const handleGenerate = async (formValues) => {
     if (isGenerating) return;
@@ -15,15 +17,19 @@ function CreatePresentation() {
     setErrorMessage('');
 
     try {
-      const generatedDeck = await generateDeck(formValues);
+      const generatedDeck = await generateDeck({
+        ...formValues,
+        templateId: selectedTemplate?.id || null,
+      });
       if (!generatedDeck?.id) {
         throw new Error(
           'Presentation was generated, but no presentation ID was returned by the server.'
         );
       }
 
+      window.sessionStorage.setItem('slidegen.lastDeckId', String(generatedDeck.id));
       navigate(`/decks/${generatedDeck.id}/edit`, {
-        state: { deck: generatedDeck },
+        state: { deck: generatedDeck, templateId: selectedTemplate?.id || null },
       });
     } catch (error) {
       setErrorMessage(
@@ -48,6 +54,7 @@ function CreatePresentation() {
         onSubmit={handleGenerate}
         isSubmitting={isGenerating}
         submitError={errorMessage}
+        selectedTemplate={selectedTemplate}
       />
     </div>
   );

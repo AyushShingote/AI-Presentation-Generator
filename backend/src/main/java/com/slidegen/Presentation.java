@@ -12,6 +12,8 @@ public class Presentation {
     String audience;
     String tone;
     String language = "English";
+    @Column(name = "template_id")
+    String templateId;
     @Column(name = "slide_count") int slideCount;
     @OneToMany(mappedBy = "presentation", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @OrderBy("slideOrder") List<Slide> slides = new ArrayList<>();

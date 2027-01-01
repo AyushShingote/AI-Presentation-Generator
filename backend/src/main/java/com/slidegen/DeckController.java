@@ -23,6 +23,9 @@ public class DeckController {
 
     @PostMapping("/generate")
     public DeckDto generate(@Valid @RequestBody GenReq req, @RequestAttribute Long userId) {
+        if (!PresentationTheme.supports(req.templateId()))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown presentation template.");
+
         DeckSpec spec;
         try { spec = groq.generateDeck(req); }
         catch (Exception e) {
@@ -37,6 +40,7 @@ public class DeckController {
         p.title = spec.deckTitle() == null ? req.topic() : spec.deckTitle();
         p.topic = req.topic(); p.description = req.description();
         p.audience = req.audience(); p.tone = req.tone(); p.slideCount = req.slideCount();
+        p.templateId = req.templateId();
         p.language = req.language() == null || req.language().isBlank()
             ? "English"
             : req.language().equalsIgnoreCase("hindi") ? "Hindi" : "English";
@@ -89,6 +93,6 @@ public class DeckController {
     }
     private DeckDto toDto(Presentation p) {
         return new DeckDto(p.id, p.title, p.topic, p.audience, p.tone,
-            p.language == null ? "English" : p.language, p.slides.stream().map(this::toDto).toList());
+            p.language == null ? "English" : p.language, p.templateId, p.slides.stream().map(this::toDto).toList());
     }
 }

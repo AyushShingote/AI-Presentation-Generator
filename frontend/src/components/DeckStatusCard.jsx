@@ -42,7 +42,7 @@ function DeckStatusCard({
             <RefreshCw size={15} aria-hidden="true" />
             <span>Retry</span>
           </button>
-          <Link to="/" className="btn btn-primary">
+          <Link to="/create" className="btn btn-primary">
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to Prompt</span>
           </Link>

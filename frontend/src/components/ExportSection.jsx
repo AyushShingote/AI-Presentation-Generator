@@ -89,7 +89,7 @@ function ExportSection({
         </button>
 
         <Link
-          to="/"
+          to="/create"
           className="btn btn-ghost"
           aria-disabled={isDownloading}
           onClick={(e) => {

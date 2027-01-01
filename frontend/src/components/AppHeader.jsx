@@ -1,5 +1,6 @@
 import { ArrowUpRight, Layers } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { clearAuth, getAuth } from '../services/authStorage';
 
 function AppHeader() {
   const location = useLocation();
@@ -56,6 +57,17 @@ function AppHeader() {
         <Link to="/create" className="header-cta">
           New presentation <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
+
+        <button
+          type="button"
+          className="logout-button"
+          onClick={() => {
+            clearAuth();
+            window.location.assign('/login');
+          }}
+        >
+          Log out ({getAuth()?.name})
+        </button>
       </div>
     </header>
   );

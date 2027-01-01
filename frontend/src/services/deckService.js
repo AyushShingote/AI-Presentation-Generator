@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { clearAuth, getAuth } from './authStorage';
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
@@ -10,6 +11,32 @@ const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+apiClient.interceptors.request.use((config) => {
+  const token = getAuth()?.token;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+apiClient.interceptors.response.use(undefined, (error) => {
+  const isAuthCall = error.config?.url?.startsWith('/api/auth/');
+  if (error.response?.status === 401 && !isAuthCall) {
+    clearAuth();
+    window.location.assign('/login');
+  }
+  return Promise.reject(error);
+});
+
+export async function authenticate(mode, values) {
+  try {
+    const response = await apiClient.post(`/api/auth/${mode}`, values);
+    return response.data;
+  } catch (error) {
+    throw new Error(
+      await extractApiErrorMessage(error, 'Something went wrong. Please try again.')
+    );
+  }
+}
 
 /**
  * Extracts a human-readable error message from an Axios error,

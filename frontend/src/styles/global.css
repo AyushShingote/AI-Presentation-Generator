@@ -1213,3 +1213,58 @@ select {
     transition-duration: .01ms !important;
   }
 }
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.auth-card { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid #8884; border-radius: 12px; }
+.auth-card h1 { font-size: 1.4rem; margin: 0; }
+.auth-card label { display: flex; flex-direction: column; gap: 4px; }
+.auth-card input { padding: 10px; border: 1px solid #8888; border-radius: 8px; font: inherit; }
+.auth-submit, .logout-button { padding: 8px 14px; border: 1px solid #8888; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.auth-switch { border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; }
+.auth-error { color: #d33; margin: 0; }
+
+/* ===== Refreshed theme ===== */
+:root {
+  --bg-canvas: #f6f6fc; --accent-primary: #4f46e5; --accent-hover: #4338ca;
+  --accent-tint: #eef2ff; --accent-border: #c7d2fe;
+  --border-light: #e6e6f2; --border-medium: #d4d4e6;
+  --radius-sm: 8px; --radius-md: 10px; --radius-lg: 16px;
+  --shadow-sm: 0 8px 28px rgba(49, 46, 129, 0.08);
+  --gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+body { background: radial-gradient(900px 420px at 50% -120px, #e0e7ff, transparent) no-repeat, var(--bg-canvas); min-height: 100vh; }
+.app-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.85); backdrop-filter: blur(10px); }
+.app-header-inner { gap: 12px; flex-wrap: wrap; }
+.brand-icon, .btn-primary, .auth-submit { background: var(--gradient); color: #fff; border-color: transparent; }
+.step-item.is-active { background: var(--accent-tint); color: var(--accent-primary); border-radius: 999px; }
+.page-title { font-size: 2rem; letter-spacing: -0.03em; }
+.surface-card, .slide-card, .export-card, .state-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.slide-card { transition: border-color .2s, transform .2s; }
+.slide-card:hover, .slide-card:focus-within { border-color: var(--accent-border); transform: translateY(-2px); }
+.form-control { min-height: 42px; }
+.form-control:focus, .auth-card input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 4px rgba(79,70,229,.15); }
+.btn { transition: filter .2s, transform .1s, background-color .2s; }
+.btn-primary:hover:not(:disabled), .auth-submit:hover:not(:disabled) { background: var(--gradient); filter: brightness(1.1); }
+.btn:active:not(:disabled) { transform: scale(.98); }
+
+.auth-page { padding: 24px; }
+.auth-card { max-width: 400px; padding: 36px; gap: 16px; background: #fff; border-color: var(--border-light); border-radius: 20px; box-shadow: var(--shadow-sm); }
+.auth-brand { margin: 0; font-weight: 700; color: var(--accent-primary); text-align: center; }
+.auth-card h1 { text-align: center; letter-spacing: -0.02em; }
+.auth-card label { font-size: .875rem; font-weight: 600; }
+.auth-card input { border-color: var(--border-medium); font-weight: 400; }
+.auth-submit { padding: 12px; font-weight: 600; }
+.auth-switch { color: var(--accent-primary); font-size: .875rem; }
+.logout-button { border-color: var(--border-medium); border-radius: 999px; font-size: .85rem; }
+.logout-button:hover { background: var(--accent-tint); }
+
+@media (max-width: 600px) { .step-label { display: none; } .page-title { font-size: 1.5rem; } .auth-card { padding: 24px; } }
+
+/* Login box: pudhchya page sarkhe colors */
+.auth-card { background: var(--bg-surface); border: 1px solid var(--border-light); border-top: 5px solid var(--accent-primary); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.auth-card h1, .auth-card label { color: var(--text-primary); }
+.auth-card input { background: var(--bg-surface); border: 1px solid var(--border-medium); }
+.auth-card input:focus { outline: none; border-color: var(--accent-primary); box-shadow: 0 0 0 3px var(--accent-tint); }
+.auth-card .auth-submit { background: var(--gradient, var(--accent-primary)); border-color: transparent; color: #fff; }
+.auth-card .auth-switch { color: var(--accent-primary); }
+
+/* Login box la charhi baajune border */

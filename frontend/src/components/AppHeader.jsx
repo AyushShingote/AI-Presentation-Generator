@@ -1,5 +1,6 @@
 import { Layers } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { clearAuth, getAuth } from '../services/authStorage';
 
 function AppHeader() {
   const location = useLocation();
@@ -69,6 +70,17 @@ function AppHeader() {
             </span>
           )}
         </nav>
+
+        <button
+          type="button"
+          className="logout-button"
+          onClick={() => {
+            clearAuth();
+            window.location.assign('/login');
+          }}
+        >
+          Log out ({getAuth()?.name})
+        </button>
       </div>
     </header>
   );

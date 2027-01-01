@@ -22,7 +22,7 @@ public class DeckController {
     }
 
     @PostMapping("/generate")
-    public DeckDto generate(@Valid @RequestBody GenReq req) {
+    public DeckDto generate(@Valid @RequestBody GenReq req, @RequestAttribute Long userId) {
         DeckSpec spec;
         try { spec = groq.generateDeck(req); }
         catch (Exception e) {
@@ -33,6 +33,7 @@ public class DeckController {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "AI returned no slides.");
 
         Presentation p = new Presentation();
+        p.ownerId = userId;
         p.title = spec.deckTitle() == null ? req.topic() : spec.deckTitle();
         p.topic = req.topic(); p.description = req.description();
         p.audience = req.audience(); p.tone = req.tone(); p.slideCount = req.slideCount();
@@ -54,11 +55,11 @@ public class DeckController {
     }
 
     @GetMapping("/{id}")
-    public DeckDto get(@PathVariable Long id) { return toDto(find(id)); }
+    public DeckDto get(@PathVariable Long id, @RequestAttribute Long userId) { return toDto(find(id, userId)); }
 
     @PutMapping("/{id}/slides/{slideId}")
-    public SlideDto update(@PathVariable Long id, @PathVariable Long slideId, @RequestBody SlideUpdate u) {
-        Presentation p = find(id);
+    public SlideDto update(@PathVariable Long id, @PathVariable Long slideId, @RequestBody SlideUpdate u, @RequestAttribute Long userId) {
+        Presentation p = find(id, userId);
         Slide s = p.slides.stream().filter(x -> x.id.equals(slideId)).findFirst()
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Slide not found"));
         s.title = u.title();
@@ -69,8 +70,8 @@ public class DeckController {
     }
 
     @GetMapping("/{id}/export")
-    public ResponseEntity<byte[]> export(@PathVariable Long id) throws IOException {
-        Presentation p = find(id);
+    public ResponseEntity<byte[]> export(@PathVariable Long id, @RequestAttribute Long userId) throws IOException {
+        Presentation p = find(id, userId);
         String name = p.title.replaceAll("[^\\p{L}\\p{M}\\p{N} _-]", "").trim();
         ContentDisposition cd = ContentDisposition.attachment()
             .filename((name.isEmpty() ? "presentation" : name) + ".pptx", java.nio.charset.StandardCharsets.UTF_8).build();
@@ -80,8 +81,8 @@ public class DeckController {
             .body(pptx.render(p));
     }
 
-    private Presentation find(Long id) {
-        return repo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Presentation not found"));
+    private Presentation find(Long id, Long userId) {
+        return repo.findById(id).filter(p -> userId.equals(p.ownerId)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Presentation not found"));
     }
     private SlideDto toDto(Slide s) {
         return new SlideDto(s.id, s.slideOrder, s.title, s.bullets, s.speakerNote, s.layout);

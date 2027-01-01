@@ -5,6 +5,7 @@ import java.util.*;
 @Entity @Table(name = "presentations")
 public class Presentation {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) Long id;
+    @Column(name = "owner_id") Long ownerId;
     String title;
     @Column(columnDefinition = "TEXT") String topic;
     @Column(columnDefinition = "TEXT") String description;

@@ -6,12 +6,16 @@ import {
   Routes,
   useParams,
 } from 'react-router-dom';
+import Login from './pages/Login';
+import { getAuth } from './services/authStorage';
 import AppHeader from './components/AppHeader';
 import CreatePresentation from './pages/CreatePresentation';
 import ExportPresentation from './pages/ExportPresentation';
 import PresentationEditor from './pages/PresentationEditor';
 
 function AppLayout() {
+  if (!getAuth()) return <Navigate to="/login" replace />;
+
   return (
     <div className="app-shell">
       <AppHeader />
@@ -36,6 +40,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/login" element={<Login />} />
         <Route element={<AppLayout />}>
           <Route path="/" element={<CreatePresentation />} />
           <Route path="/decks/:id/edit" element={<KeyedPresentationEditor />} />
